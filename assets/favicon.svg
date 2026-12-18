@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Saad Hany">
+  <rect width="64" height="64" rx="16" fill="#1D1D1F" />
+  <text
+    x="50%"
+    y="50%"
+    dy="0.35em"
+    text-anchor="middle"
+    fill="#F5F5F7"
+    font-family="Inter, -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif"
+    font-size="27"
+    font-weight="600"
+    letter-spacing="-0.8"
+  >SH</text>
+</svg>

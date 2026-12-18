@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saad Hany — Life Sciences &amp; Python Data Tools</title>
+  <meta
+    name="description"
+    content="Portfolio of Saad Hany — Life Sciences undergraduate and Python data tool builder targeting Biotechnology &amp; Bioinformatics."
+  />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <!-- Open Graph / Social Share -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://farrr123.github.io/" />
+  <meta property="og:title" content="Saad Hany — Life Sciences &amp; Python Data Tools" />
+  <meta
+    property="og:description"
+    content="Building practical Python desktop applications and data tools at the intersection of Life Sciences, Biotechnology, and Bioinformatics."
+  />
+  <meta property="og:image" content="https://farrr123.github.io/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Saad Hany — Life Sciences &amp; Python Data Tools" />
+  <meta
+    name="twitter:description"
+    content="Building practical Python desktop applications and data tools at the intersection of Life Sciences, Biotechnology, and Bioinformatics."
+  />
+  <meta name="twitter:image" content="https://farrr123.github.io/assets/og-image.png" />
+
+  <!-- Fonts: Inter (EN), IBM Plex Sans Arabic (AR), IBM Plex Mono (Technical Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Prevent theme/direction flash before first paint -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("saad_portfolio_theme");
+        var theme = savedTheme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+
+        var savedLang = localStorage.getItem("saad_portfolio_lang");
+        var lang = savedLang === "ar" ? "ar" : "en";
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      } catch (e) {
+        // Fallback silently when storage is unavailable
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" id="skip-link">Skip to content</a>
+
+  <!-- Sticky Minimal Frosted-Glass Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-link" aria-label="Saad Hany — Home">
+        <span class="brand-name" id="brand-name">Saad Hany</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list" id="nav-list"></ul>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          class="control-btn lang-btn"
+          id="lang-toggle"
+          aria-label="Switch language to Arabic"
+        >
+          <i data-lucide="languages" class="icon-sm" aria-hidden="true"></i>
+          <span class="lang-label" id="lang-label">AR</span>
+        </button>
+
+        <button
+          type="button"
+          class="control-btn icon-only-btn"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <span id="theme-icon-wrap" aria-hidden="true">
+            <i data-lucide="moon" class="icon-sm"></i>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="control-btn icon-only-btn mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+        >
+          <span id="mobile-menu-icon-wrap" aria-hidden="true">
+            <i data-lucide="menu" class="icon-sm"></i>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Navigation -->
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <div class="container">
+        <ul class="mobile-nav-list" id="mobile-nav-list"></ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="section hero-section" id="top" aria-labelledby="hero-headline">
+      <div class="container hero-container" id="hero-root"></div>
+    </section>
+
+    <!-- Featured Work: Apple Bento Grid -->
+    <section class="section" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <header class="section-header" id="work-header"></header>
+        <div class="bento-grid" id="bento-grid"></div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities: Structured 2-Column Grid -->
+    <section class="section" id="capabilities" aria-labelledby="capabilities-heading">
+      <div class="container">
+        <header class="section-header" id="capabilities-header"></header>
+        <div class="capabilities-grid" id="capabilities-grid"></div>
+      </div>
+    </section>
+
+    <!-- Now & Roadmap: 3-Item Track -->
+    <section class="section" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="container">
+        <header class="section-header" id="roadmap-header"></header>
+        <ol class="roadmap-track" id="roadmap-track"></ol>
+      </div>
+    </section>
+
+    <!-- Minimal Contact Card -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-card" id="contact-root"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-inner" id="footer-root"></div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div
+    class="modal-backdrop"
+    id="case-study-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="modal-panel" id="modal-panel" tabindex="-1">
+      <div class="modal-topbar">
+        <div class="modal-meta" id="modal-meta"></div>
+        <button
+          type="button"
+          class="modal-close-btn"
+          id="modal-close-btn"
+          aria-label="Close case study"
+        >
+          <i data-lucide="x" class="icon-md" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Apple-Style Toast Notification -->
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  >
+    <i data-lucide="check" class="icon-xs toast-icon" aria-hidden="true"></i>
+    <span id="toast-message">Copied</span>
+  </div>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Single Source of Truth Data & App Logic -->
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
