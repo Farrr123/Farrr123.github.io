@@ -6,8 +6,10 @@
   <title>Saad Hany — Life Sciences &amp; Python Data Tools</title>
   <meta
     name="description"
-    content="Portfolio of Saad Hany — Life Sciences undergraduate and Python data tool builder targeting Biotechnology &amp; Bioinformatics."
+    content="Portfolio of Saad Hany — Life Sciences undergraduate and Python data tool builder planning to specialize in Biotechnology &amp; Bioinformatics."
   />
+  <meta name="author" content="Saad Hany" />
+  <link rel="canonical" href="https://farrr123.github.io/" />
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
 
@@ -32,13 +34,21 @@
   />
   <meta name="twitter:image" content="https://farrr123.github.io/assets/og-image.png" />
 
-  <!-- Fonts: Inter (EN), IBM Plex Sans Arabic (AR), IBM Plex Mono (Technical Metadata) -->
+  <!-- Fonts: Non-render-blocking preload with noscript fallback -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
+    rel="preload"
+    as="style"
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
+    onload="this.onload=null;this.rel='stylesheet'"
   />
+  <noscript>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    />
+  </noscript>
 
   <!-- Prevent theme/direction flash before first paint -->
   <script>
@@ -66,12 +76,17 @@
   <!-- Sticky Minimal Frosted-Glass Header -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" id="brand-link" aria-label="Saad Hany — Home">
+      <a href="#top" class="brand" id="brand-link" aria-label="Saad Hany — Back to top">
         <span class="brand-name" id="brand-name">Saad Hany</span>
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-        <ul class="nav-list" id="nav-list"></ul>
+        <ul class="nav-list" id="nav-list">
+          <li><a class="nav-link" href="#work" data-section="work">Work</a></li>
+          <li><a class="nav-link" href="#capabilities" data-section="capabilities">Capabilities</a></li>
+          <li><a class="nav-link" href="#roadmap" data-section="roadmap">Roadmap</a></li>
+          <li><a class="nav-link" href="#contact" data-section="contact">Contact</a></li>
+        </ul>
       </nav>
 
       <div class="header-controls">
@@ -81,7 +96,9 @@
           id="lang-toggle"
           aria-label="Switch language to Arabic"
         >
-          <i data-lucide="languages" class="icon-sm" aria-hidden="true"></i>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>
+          </svg>
           <span class="lang-label" id="lang-label">AR</span>
         </button>
 
@@ -93,7 +110,9 @@
           aria-pressed="false"
         >
           <span id="theme-icon-wrap" aria-hidden="true">
-            <i data-lucide="moon" class="icon-sm"></i>
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
           </span>
         </button>
 
@@ -106,7 +125,9 @@
           aria-controls="mobile-nav-panel"
         >
           <span id="mobile-menu-icon-wrap" aria-hidden="true">
-            <i data-lucide="menu" class="icon-sm"></i>
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+            </svg>
           </span>
         </button>
       </div>
@@ -115,15 +136,41 @@
     <!-- Collapsible Mobile Navigation -->
     <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
       <div class="container">
-        <ul class="mobile-nav-list" id="mobile-nav-list"></ul>
+        <ul class="mobile-nav-list" id="mobile-nav-list">
+          <li><a class="mobile-nav-link" href="#work">Work</a></li>
+          <li><a class="mobile-nav-link" href="#capabilities">Capabilities</a></li>
+          <li><a class="mobile-nav-link" href="#roadmap">Roadmap</a></li>
+          <li><a class="mobile-nav-link" href="#contact">Contact</a></li>
+        </ul>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- Hero Section -->
+    <!-- Hero Section (Pre-rendered for zero CLS on initial paint) -->
     <section class="section hero-section" id="top" aria-labelledby="hero-headline">
-      <div class="container hero-container" id="hero-root"></div>
+      <div class="container hero-container" id="hero-root">
+        <div class="availability-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Open to Data Projects &amp; Research Collaborations</span>
+        </div>
+        <h1 class="hero-headline" id="hero-headline">Building practical data tools at the intersection of Life Sciences and Python.</h1>
+        <p class="hero-subtitle">Second-year undergraduate at the Faculty of Agriculture, Aswan University planning to specialize in Biotechnology &amp; Bioinformatics in Year 3—building and testing Python desktop applications and data processing tools.</p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">
+            <span>Explore Work</span>
+            <svg class="icon-sm flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m7 7 10 10"/><path d="M17 7v10H7"/>
+            </svg>
+          </a>
+          <a href="./assets/Saad-Hany-CV.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>
+            </svg>
+            <span>Download CV</span>
+          </a>
+        </div>
+      </div>
     </section>
 
     <!-- Featured Work: Apple Bento Grid -->
@@ -181,7 +228,9 @@
           id="modal-close-btn"
           aria-label="Close case study"
         >
-          <i data-lucide="x" class="icon-md" aria-hidden="true"></i>
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
         </button>
       </div>
       <div class="modal-body" id="modal-body"></div>
@@ -196,14 +245,14 @@
     aria-live="polite"
     aria-atomic="true"
   >
-    <i data-lucide="check" class="icon-xs toast-icon" aria-hidden="true"></i>
+    <svg class="icon-xs toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5"/>
+    </svg>
     <span id="toast-message">Copied</span>
   </div>
 
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Single Source of Truth Data & App Logic -->
-  <script src="./data.js"></script>
-  <script src="./app.js"></script>
+  <!-- Single Source of Truth Data & App Logic (deferred, zero external JS) -->
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
 </body>
 </html>

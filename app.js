@@ -96,10 +96,61 @@
       .replace(/'/g, "&#39;");
   }
 
-  function refreshIcons() {
-    if (window.lucide && typeof window.lucide.createIcons === "function") {
-      window.lucide.createIcons();
-    }
+  // Lightweight inline Lucide SVG icon map (zero CDN overhead)
+  const ICONS = {
+    languages:
+      '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+    globe:
+      '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+    moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    menu: '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>',
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    "arrow-down-right": '<path d="m7 7 10 10"/><path d="M17 7v10H7"/>',
+    "arrow-up-right": '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+    "file-text":
+      '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+    terminal:
+      '<polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/>',
+    microscope:
+      '<path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>',
+    "flask-conical":
+      '<path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>',
+    "file-code-2":
+      '<path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m5 12-3 3 3 3"/><path d="m9 18 3-3-3-3"/>',
+    copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    github:
+      '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+    linkedin:
+      '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
+    "layout-grid":
+      '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+  };
+
+  function refreshIcons(root = document) {
+    const placeholders = root.querySelectorAll("[data-lucide]");
+    placeholders.forEach((node) => {
+      const name = node.getAttribute("data-lucide");
+      const inner = ICONS[name];
+      if (!inner) return;
+
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.setAttribute("aria-hidden", "true");
+
+      const className = node.getAttribute("class");
+      if (className) {
+        svg.setAttribute("class", className);
+      }
+
+      svg.innerHTML = inner;
+      node.replaceWith(svg);
+    });
   }
 
   /**
@@ -271,6 +322,7 @@
     const imgClass = isModal ? "modal-preview-img" : "card-media-img";
     const wrapperClass = isModal ? "modal-preview" : "card-media";
     const src = isModal && project.modalImage ? project.modalImage : project.image;
+    const widthAttr = isModal ? 'width="1920" height="1440"' : 'width="1160" height="870"';
     const fallbacks = Array.isArray(project.fallbackImages)
       ? project.fallbackImages
       : [];
@@ -282,6 +334,7 @@
           src="${escapeHtml(src)}"
           alt="${escapeHtml(project.imageAlt || project.title)}"
           class="${imgClass}"
+          ${widthAttr}
           loading="${isModal ? "eager" : "lazy"}"
           decoding="async"
           data-fallbacks="${fallbackAttr}"
@@ -370,10 +423,15 @@
             <h3 class="card-title">${escapeHtml(project.title)}</h3>
             <p class="card-summary">${escapeHtml(project.summary)}</p>
             <div class="card-tags">${tagsHtml}</div>
-            <span class="card-cta">
+            <button
+              type="button"
+              class="card-cta"
+              data-project-id="${escapeHtml(project.id)}"
+              aria-label="${escapeHtml(project.title)} — ${escapeHtml(content.sections.work.viewCaseStudy)}"
+            >
               <span>${escapeHtml(content.sections.work.viewCaseStudy)}</span>
               <i data-lucide="arrow-up-right" class="icon-sm card-cta-icon flip-rtl" aria-hidden="true"></i>
-            </span>
+            </button>
           </div>
         `;
 
@@ -391,14 +449,7 @@
             : `${mediaHtml}${bodyHtml}`;
 
         return `
-          <article
-            class="bento-card ${layoutClass} is-interactive ${reveal.className}"
-            ${reveal.attrs}
-            tabindex="0"
-            role="button"
-            data-project-id="${escapeHtml(project.id)}"
-            aria-label="${escapeHtml(project.title)} — ${escapeHtml(content.sections.work.viewCaseStudy)}"
-          >
+          <article class="bento-card ${layoutClass} is-interactive ${reveal.className}" ${reveal.attrs}>
             ${innerHtml}
           </article>
         `;
@@ -854,19 +905,11 @@
       }
     });
 
-    // Bento Grid delegation (click + Enter/Space)
+    // Bento Grid delegation (native button click + keyboard activation)
     els.bentoGrid.addEventListener("click", (event) => {
-      const card = event.target.closest("[data-project-id]");
-      if (!card) return;
-      openModal(card.getAttribute("data-project-id"), card);
-    });
-
-    els.bentoGrid.addEventListener("keydown", (event) => {
-      if (event.key !== "Enter" && event.key !== " ") return;
-      const card = event.target.closest("[data-project-id]");
-      if (!card) return;
-      event.preventDefault();
-      openModal(card.getAttribute("data-project-id"), card);
+      const trigger = event.target.closest("button.card-cta[data-project-id]");
+      if (!trigger) return;
+      openModal(trigger.getAttribute("data-project-id"), trigger);
     });
 
     // Contact copy button delegation

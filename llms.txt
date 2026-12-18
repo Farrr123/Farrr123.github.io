@@ -1,0 +1,33 @@
+# Saad Hany
+
+> Life Sciences undergraduate (Faculty of Agriculture, Aswan University) and Python data tool builder planning to specialize in Biotechnology & Bioinformatics in Year 3. Builds tested, offline-first Python desktop applications and data processing utilities.
+
+## Overview
+
+- **Portfolio:** https://farrr123.github.io/
+- **Location:** Aswan, Egypt
+- **Academic Stage:** Second-year undergraduate, Faculty of Agriculture, Aswan University (enrolled Oct 2025; planning to specialize in Biotechnology & Bioinformatics in Year 3 starting Oct 2027)
+- **Availability:** Open to Python data automation projects, desktop application development, and life sciences research collaborations
+- **CV:** https://farrr123.github.io/assets/Saad-Hany-CV.pdf
+
+## Shipped Projects
+
+- [Business Data Analyzer v1.0.0](https://github.com/Farrr123/Business-Data-Analyzer): Offline desktop analytics app built with Python and PySide6. Turns local sales CSVs into revenue, known-cost, and profit-margin metrics (with explicit cost-coverage checks), Pareto ABC rankings, interactive charts, and exportable reports—backed by an automated QA test suite.
+- [CSV Data Cleaner Pro v3.0](https://github.com/Farrr123/CSV-Data-Cleaner-Pro): Non-destructive desktop CSV cleaning tool built with Python and Tkinter (no third-party runtime dependencies). Automates deduplication, whitespace trimming, and email/salary validation while generating clean timestamped CSV outputs alongside `.txt` audit reports.
+- [Downloads Organizer](https://github.com/Farrr123/Downloads-Organizer): Lightweight Python CLI utility that sorts directories by file extension into predefined folders using collision-safe file moves.
+- [Python Engineering Archive (Elzero Track)](https://github.com/Farrr123/Elzero-Python-Assignments): Organized archive of 132 Python lessons and problem-solving assignments checked with Ruff and Pylint (9+/10).
+
+## Planned Direction (2027 Roadmap)
+
+- Biological data processing workflows and local-AI-assisted text preparation tools for offline research and laboratory record organization.
+
+## Capabilities
+
+- **Data & Python Engineering:** Python, NumPy, PySide6, Tkinter, SQLite, CSV / Excel Automation, QA Testing, Git / GitHub, Linux, Ruff & Pylint.
+- **Life Sciences & Clinical Lab Training:** Undergraduate coursework in biochemistry, molecular biology, and lab analysis; hands-on clinical lab training in venipuncture (blood sample collection), routine urinalysis, and stool analysis workflows, with ongoing advanced training on semi-automated and automated clinical chemistry analyzers.
+
+## Contact
+
+- **Email:** saad.hany.official@gmail.com
+- **GitHub:** https://github.com/Farrr123
+- **LinkedIn:** https://www.linkedin.com/in/saad-hany-offic1al
