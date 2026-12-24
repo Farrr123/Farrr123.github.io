@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>منصة إتقان الأراضي — ليلة الامتحان المقالي</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #111827;
+    --text-muted: #4b5563;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --primary-soft: #eff6ff;
+    --success: #15803d;
+    --success-soft: #dcfce7;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --purple: #6d28d9;
+    --purple-soft: #ede9fe;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #0f172a;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --primary-soft: rgba(59, 130, 246, 0.16);
+    --success: #4ade80;
+    --success-soft: rgba(34, 197, 94, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(239, 68, 68, 0.16);
+    --warn: #fbbf24;
+    --warn-soft: rgba(245, 158, 11, 0.16);
+    --purple: #a78bfa;
+    --purple-soft: rgba(139, 92, 246, 0.16);
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    box-shadow: var(--shadow);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand h1 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .brand p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .topbar-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+  .btn-success {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .btn-success:hover { opacity: 0.92; color: #fff; }
+  .btn-warn {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-color: var(--warn);
+  }
+  .btn-danger {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+  .btn-sm { padding: 6px 11px; font-size: 0.82rem; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Tabs */
+  .nav-tabs {
+    max-width: 1120px;
+    margin: 14px auto 0;
+    padding: 0 14px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .tab-btn {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+  }
+
+  /* Container */
+  .container {
+    max-width: 1120px;
+    margin: 16px auto 50px;
+    padding: 0 14px;
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 700; }
+  .kpi-val { font-size: 1.7rem; font-weight: 900; margin-top: 4px; }
+  .kpi-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* Progress bars */
+  .progress-wrap {
+    width: 100%;
+    height: 10px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 8px 0;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 99px;
+    transition: width 0.3s ease;
+  }
+
+  /* Diagnostic List */
+  .topic-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-2);
+    margin-bottom: 10px;
+  }
+  .topic-row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .topic-name { font-weight: 800; font-size: 0.96rem; }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .b-danger { background: var(--danger-soft); color: var(--danger); }
+  .b-warn { background: var(--warn-soft); color: var(--warn); }
+  .b-success { background: var(--success-soft); color: var(--success); }
+  .b-primary { background: var(--primary-soft); color: var(--primary); }
+  .b-purple { background: var(--purple-soft); color: var(--purple); }
+
+  /* Filters */
+  .filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .field select, .field input[type="text"] {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .toggle-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  .check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Question Arena */
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .q-text {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    line-height: 1.8;
+    white-space: pre-line;
+  }
+
+  /* MCQ Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt-btn {
+    text-align: right;
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: all 0.15s;
+    line-height: 1.6;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    color: var(--success);
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+  .opt-letter {
+    flex: 0 0 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.84rem;
+    font-weight: 900;
+  }
+
+  /* Essay Active Recall */
+  .scratchpad {
+    width: 100%;
+    min-height: 82px;
+    padding: 12px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    resize: vertical;
+    margin-bottom: 12px;
+  }
+  .essay-answer-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-2);
+    padding: 15px;
+    margin-top: 12px;
+    line-height: 1.9;
+    font-size: 0.98rem;
+  }
+  .cloze-pill {
+    display: inline-block;
+    padding: 1px 10px;
+    margin: 0 2px;
+    border-radius: 7px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s;
+  }
+  .cloze-pill.revealed {
+    background: var(--success-soft);
+    color: var(--success);
+    border: 1px solid var(--success);
+  }
+  .rubric-box {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--primary);
+    background: var(--primary-soft);
+  }
+  .rubric-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+  .rubric-item input { margin-top: 5px; transform: scale(1.15); }
+  .self-grade-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  /* Feedback Box */
+  .feedback-box {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    border-right: 5px solid var(--primary);
+    background: var(--surface-2);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .feedback-box.ok { border-right-color: var(--success); }
+  .feedback-box.bad { border-right-color: var(--danger); }
+  .fb-block {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 0.93rem;
+  }
+  .fb-hook {
+    background: var(--purple-soft);
+    border-color: var(--purple);
+    color: var(--text);
+  }
+  .fb-trap {
+    background: var(--warn-soft);
+    border-color: var(--warn);
+    color: var(--text);
+  }
+
+  /* Nav Footer */
+  .q-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* Cheat Sheets & Confusable Pairs (Zero SVG, 100% Responsive CSS Grid) */
+  .pair-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .pair-col {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .pair-col h4 {
+    color: var(--primary);
+    font-size: 0.98rem;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .pair-col ul { padding-right: 18px; font-size: 0.92rem; }
+  .pair-col li { margin-bottom: 5px; }
+
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 12px;
+  }
+  .cheat-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .cheat-card h4 { font-size: 0.98rem; margin-bottom: 8px; }
+  .cheat-card ul { padding-right: 18px; font-size: 0.9rem; }
+  .cheat-card li { margin-bottom: 5px; }
+
+  /* Print / 10-Min Rescue Sheet */
+  .rescue-item {
+    border: 1px solid var(--border);
+    border-right: 5px solid var(--danger);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: var(--surface-2);
+    page-break-inside: avoid;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  @media print {
+    .topbar, .nav-tabs, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    .card, .rescue-item { box-shadow: none; border-color: #cbd5e1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1 id="courseTitle">منصة إتقان الامتحان</h1>
+      <p id="courseSub">نظام التثبيت الفوري وتوقعات الفاينل</p>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-sm" id="themeBtn" onclick="toggleTheme()">🌙 ليلي</button>
+      <button class="btn btn-sm btn-danger" onclick="resetProgress()">🗑️ تصفير التقدم</button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-tabs" id="mainTabs">
+  <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 التشخيص وخطة الإنقاذ</button>
+  <button class="tab-btn" data-tab="practice" onclick="switchTab('practice')">⚡ التدريب الفوري</button>
+  <button class="tab-btn" data-tab="cheatsheet" onclick="switchTab('cheatsheet')">🧠 كبسولة ليلة الامتحان</button>
+  <button class="tab-btn" data-tab="lastmin" onclick="switchTab('lastmin')">🚨 ملخص قبل اللجنة بـ 10 د</button>
+</nav>
+
+<main class="container">
+
+  <!-- 1. DASHBOARD -->
+  <section id="tab-dashboard" class="section active">
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>🎯 تشخيص الأبواب: إيه اللي واقع وإيه اللي نافع؟</span>
+        <button class="btn btn-primary btn-sm" onclick="startRescuePlan()">🚨 ابدأ خطة الإنقاذ الآن</button>
+      </div>
+      <div id="topicDiagnostics"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🔮 تغطية طبقات توقعات الفاينل (دماغ الدكتور)</span></div>
+      <div id="tierDiagnostics" class="kpi-grid"></div>
+    </div>
+  </section>
+
+  <!-- 2. PRACTICE ARENA -->
+  <section id="tab-practice" class="section">
+    <div class="card no-print">
+      <div class="filter-grid">
+        <div class="field">
+          <label for="fTopic">الباب / المحاضرة</label>
+          <select id="fTopic" onchange="applyFilters()"></select>
+        </div>
+        <div class="field">
+          <label for="fTier">مستوى التوقع (دماغ الدكتور)</label>
+          <select id="fTier" onchange="applyFilters()">
+            <option value="all">كل المستويات (الدايرة الكاملة)</option>
+            <option value="core">Tier 1 + Tier 2 (المضمون وفخاخ الدكتور)</option>
+            <option value="outer">Tier 3 + Tier 4 (توسيع دايرة التوقعات)</option>
+            <option value="1">Tier 1: حتمي / سنين سابقة</option>
+            <option value="2">Tier 2: فخاخ الدكتور</option>
+            <option value="3">Tier 3: توأم قريب</option>
+            <option value="4">Tier 4: توقع فاينل (سطور صامتة)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fType">نوع السؤال</label>
+          <select id="fType" onchange="applyFilters()">
+            <option value="all">كل الأنواع</option>
+            <option value="essay">مقالي (علل / قارن / اشرح)</option>
+            <option value="mcq">اختيار من متعدد (MCQ)</option>
+            <option value="two_correct">اختيار إجابتين صحيحتين</option>
+            <option value="tf">صح وخطأ مع التصويب</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fFocus">وضع التركيز</label>
+          <select id="fFocus" onchange="applyFilters()">
+            <option value="all">كل الأسئلة</option>
+            <option value="unseen">الأسئلة اللي محلّتهاش لسه</option>
+            <option value="mistakes">🔴 بنك الأخطاء فقط</option>
+            <option value="guessed">🎲 اللي خمنتها / مش متأكد</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <label class="check-label">
+          <input type="checkbox" id="requeueToggle" checked onchange="saveSettings()" />
+          <span>🔁 طابور التثبيت الذكي (إعادة السؤال الغلط أوتوماتيك بعد 4 أسئلة)</span>
+        </label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="shuffleQueue()">🔀 لخبطة الأسئلة</button>
+          <span class="badge b-primary" id="queueCounter">0 / 0</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="questionArea"></div>
+  </section>
+
+  <!-- 3. CHEAT SHEET -->
+  <section id="tab-cheatsheet" class="section">
+    <div class="card">
+      <div class="card-title">
+        <span>⚔️ المتشابهات القاتلة (اللي بتلخبط في الامتحان)</span>
+        <input type="text" id="cheatSearch" placeholder="ابحث في الكبسولات..." oninput="renderCheatSheets()" style="padding:7px 12px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-family:inherit;" />
+      </div>
+      <div id="confusableContainer"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>📌 كبسولات سريعة: أرقام، قواعد، ومعادلات حاسمة</span></div>
+      <div id="quickCardsContainer" class="cheat-grid"></div>
+    </div>
+  </section>
+
+  <!-- 4. LAST 10 MINUTES SHEET -->
+  <section id="tab-lastmin" class="section">
+    <div class="card">
+      <div class="card-title">
+        <span>🚨 ورقة الإنقاذ (أخطاؤك + الأسئلة المخمنة + كبسولات الحفظ فقط)</span>
+        <button class="btn btn-primary btn-sm no-print" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+      </div>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:14px;">
+        الصفحة دي بتتحدث تلقائياً بكل سؤال غلطت فيه أو علمت عليه "خمنتها / نص نص" عشان تقراها بسرعة قبل دخول اللجنة بـ 10 دقائق.
+      </p>
+      <div id="lastMinContainer"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// __DATA_INJECTION_POINT__
+const APP_DATA = {
+  "meta": {
+    "course_id": "soil_science_essay_2026",
+    "course_name": "منصة إتقان الأراضي — ليلة الامتحان المقالي",
+    "subtitle": "كلية الزراعة • نظام الاستدعاء النشط وتوقعات دماغ الدكتور",
+    "exam_type": "ESSAY"
+  },
+  "questions": [
+    {
+      "id": "demo_q1",
+      "topic_id": "ch01",
+      "topic_title_ar": "الباب الأول: خواص التربة الطبيعية (نموذج تجريبي)",
+      "tier": 1,
+      "type": "essay",
+      "sub_type": "قارن / فرق بين",
+      "question": "فرّق بدقة بين (قوام التربة Soil Texture) و(بناء التربة Soil Structure) من حيث التعريف، وإمكانية التغيير في الحقل، والأهمية الزراعية.",
+      "model_answer": "1) [[قوام التربة]]: هو التوزيع النسبي لحبيبات التربة الأولية ([[الرمل والسلت والطين]])، وهو صفة [[ثابتة]] لا يمكن تغييرها اقتصادياً في الحقل.\n2) [[بناء التربة]]: هو طريقة [[تجمع وترتيب]] الحبيبات الأولية في تجمعات ثانوية تُسمى [[حبيبات مركبة أو كتل]]، وهو صفة [[متغيرة]] تتأثر بالخدمة الزراعية وإضافة [[المادة العضوية]] والجبس.\n3) الأهمية: يؤثران معاً على [[التهوية]] و[[حركة الماء]] و[[تغلغل الجذور]].",
+      "rubric_points": [
+        "ذكر أن القوام هو النسب المئوية للرمل والسلت والطين (صفة ثابتة).",
+        "ذكر أن البناء هو تجمع وترتيب الحبيبات الأولية في تجمعات ثانوية (صفة متغيرة).",
+        "ذكر عاملين يؤثران على البناء (مثل الحرث أو المادة العضوية).",
+        "ذكر الأهمية الزراعية (التهوية، الصرف، الاحتفاظ بالماء، نمو الجذور)."
+      ],
+      "trap_note": "أغلب الطلبة بيبدّلوا بين الثابت والمتغير؛ افتكر دايماً إنك متقدرش تغيّر قوام فدان كامل (ثابت)، لكن تقدر تحسّن البناء بالمادة العضوية والحرث السليم (متغير).",
+      "memory_hook": "القوام = نسب (رمل/سلت/طين) = ثابت زي بصمة الإيد | البناء = ترتيب وتجمع = متغير زي ترتيب العفش."
+    },
+    {
+      "id": "demo_q2",
+      "topic_id": "ch01",
+      "topic_title_ar": "الباب الأول: خواص التربة الطبيعية (نموذج تجريبي)",
+      "tier": 2,
+      "type": "essay",
+      "sub_type": "علل لما يأتي",
+      "question": "علل: تُعد الأراضي الطينية أعلى في المسامية الكلية من الأراضي الرملية، ومع ذلك تكون أبطأ منها في نفاذية الماء.",
+      "model_answer": "لأن المسام في الأراضي الطينية أغلبها [[مسام دقيقة (شعرية)]] مما يجعل مجموع المسام الكلية أكبر ([[المسامية الكلية عالية]])، ولكن ضيق هذه المسام يخلق [[قوة شد والتصاق عالية]] تعيق حركة الماء للأسفل فتقل [[النفاذية]]. أما الرملية فمسامها [[واسعة (غير شعرية)]] تسمح بمرور الماء بسرعة.",
+      "rubric_points": [
+        "التمييز بين المسام الدقيقة/الشعرية (في الطين) والمسام الواسعة/غير الشعرية (في الرمل).",
+        "توضيح أن حجم المسام هو المتحكم في النفاذية وليس مجموع المسامية الكلية."
+      ],
+      "trap_note": "إوعى تكتب إن الرمل مساميته الكلية أعلى من الطين! دي أشهر غلطة في امتحان الأراضي.",
+      "memory_hook": "الطين: مسامية كلية عالية (مسام كتير بس ضيقة) ← بطيء | الرمل: مسامية أقل (مسام أقل بس واسعة) ← سريع."
+    }
+  ],
+  "confusable_pairs": [
+    {
+      "title": "قوام التربة (Texture) مقابل بناء التربة (Structure)",
+      "left_title": "قوام التربة (Texture)",
+      "left_points": [
+        "التوزيع النسبي للرمل والسلت والطين",
+        "صفة ثابتة لا تتغير بالعمليات الزراعية",
+        "يُقدّر بالتحليل الميكانيكي (الهيدروميتر/الماصة)"
+      ],
+      "right_title": "بناء التربة (Structure)",
+      "right_points": [
+        "كيفية تجمع الحبيبات الأولية معاً",
+        "صفة متغيرة تتحسن بالمادة العضوية وتتدهور بالحرث الخاطئ",
+        "أشكاله: حبيبي، كتلي، منشوري، صفائحي"
+      ],
+      "key_difference": "القوام = مكونات الخلطة (ثابت) | البناء = شكل التجمع والترتيب (متغير)."
+    }
+  ],
+  "cheat_cards": [
+    {
+      "title": "ملاحظة هامة قبل البدء في الأراضي",
+      "points": [
+        "هذا الملف (01_demo_sample.json) للتجربة فقط حتى ترى شكل المنصة.",
+        "احذفه وضع مكانه ملفات JSON أبواب منهج الأراضي الفعلي من مصادرك."
+      ]
+    }
+  ]
+};
+
+const STORAGE_KEY = "exam_master_v1_" + (APP_DATA.meta.course_id || "default");
+const TIER_LABELS = {
+  1: { label: "Tier 1: حتمي / سنين سابقة", cls: "b-danger" },
+  2: { label: "Tier 2: فخ دكتور", cls: "b-warn" },
+  3: { label: "Tier 3: توأم قريب", cls: "b-purple" },
+  4: { label: "Tier 4: توقع فاينل", cls: "b-primary" }
+};
+const LETTERS = ["أ", "ب", "ج", "د", "هـ", "و"];
+
+let state = loadState();
+let activeQueue = [];
+let currentIdx = 0;
+let currentSelected = []; // for two_correct
+let currentAnswered = false;
+let essayRevealed = false;
+let clozeMode = true;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {
+    records: {}, // qid -> { status: 'mastered'|'review'|'wrong', streak: 0, guessed: false, attempts: 0 }
+    theme: "light",
+    requeue: true
+  };
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function init() {
+  document.getElementById("courseTitle").textContent = APP_DATA.meta.course_name || "منصة إتقان الامتحان";
+  document.getElementById("courseSub").textContent =
+    (APP_DATA.meta.subtitle || "") + " • " + APP_DATA.questions.length + " سؤال";
+  document.title = APP_DATA.meta.course_name || "منصة إتقان الامتحان";
+
+  if (state.theme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.getElementById("themeBtn").textContent = "☀️ نهاري";
+  }
+  document.getElementById("requeueToggle").checked = state.requeue !== false;
+
+  populateTopicFilter();
+  renderDashboard();
+  applyFilters();
+  renderCheatSheets();
+  renderLastMinSheet();
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (isDark) {
+    document.documentElement.removeAttribute("data-theme");
+    state.theme = "light";
+    document.getElementById("themeBtn").textContent = "🌙 ليلي";
+  } else {
+    document.documentElement.setAttribute("data-theme", "dark");
+    state.theme = "dark";
+    document.getElementById("themeBtn").textContent = "☀️ نهاري";
+  }
+  saveState();
+}
+
+function saveSettings() {
+  state.requeue = document.getElementById("requeueToggle").checked;
+  saveState();
+}
+
+function resetProgress() {
+  if (!confirm("متأكد إنك عايز تصفر كل التقدم وبنك الأخطاء للمادة دي؟")) return;
+  state.records = {};
+  saveState();
+  renderDashboard();
+  applyFilters();
+  renderLastMinSheet();
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + tabId).classList.add("active");
+  const btn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+  if (btn) btn.classList.add("active");
+
+  if (tabId === "dashboard") renderDashboard();
+  if (tabId === "lastmin") renderLastMinSheet();
+}
+
+function getTopicsList() {
+  const map = new Map();
+  APP_DATA.questions.forEach(q => {
+    if (!map.has(q.topic_id)) {
+      map.set(q.topic_id, q.topic_title_ar);
+    }
+  });
+  return Array.from(map.entries()).map(([id, title]) => ({ id, title }));
+}
+
+function populateTopicFilter() {
+  const sel = document.getElementById("fTopic");
+  sel.innerHTML = '<option value="all">كل الأبواب والمحاضرات</option>';
+  getTopicsList().forEach(t => {
+    const opt = document.createElement("option");
+    opt.value = t.id;
+    opt.textContent = t.title;
+    sel.appendChild(opt);
+  });
+}
+
+function renderDashboard() {
+  const total = APP_DATA.questions.length;
+  let mastered = 0, wrong = 0, guessed = 0, attempted = 0;
+
+  APP_DATA.questions.forEach(q => {
+    const r = state.records[q.id];
+    if (r && r.attempts > 0) {
+      attempted++;
+      if (r.status === "mastered" && !r.guessed) mastered++;
+      if (r.status === "wrong" || r.status === "review") wrong++;
+      if (r.guessed) guessed++;
+    }
+  });
+
+  const pct = total ? Math.round((mastered / total) * 100) : 0;
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">نسبة الإتقان المضمونة</div>
+      <div class="kpi-val" style="color:var(--success)">${pct}%</div>
+      <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%;background:var(--success)"></div></div>
+      <div class="kpi-sub">${mastered} من ${total} سؤال متقن</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">تم حله حتى الآن</div>
+      <div class="kpi-val" style="color:var(--primary)">${attempted}</div>
+      <div class="kpi-sub">متبقي ${total - attempted} سؤال جديد</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">🔴 بنك الأخطاء / ناقص</div>
+      <div class="kpi-val" style="color:var(--danger)">${wrong}</div>
+      <div class="kpi-sub">أسئلة تحتاج تثبيت فوري</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">🎲 خمنتها / مش متأكد</div>
+      <div class="kpi-val" style="color:var(--warn)">${guessed}</div>
+      <div class="kpi-sub">جبتها صح بالشك وتحتاج مراجعة</div>
+    </div>
+  `;
+
+  // Topic breakdown sorted weakest first
+  const topics = getTopicsList().map(t => {
+    const qs = APP_DATA.questions.filter(q => q.topic_id === t.id);
+    let m = 0, w = 0;
+    qs.forEach(q => {
+      const r = state.records[q.id];
+      if (r && r.status === "mastered" && !r.guessed) m++;
+      if (r && (r.status === "wrong" || r.status === "review" || r.guessed)) w++;
+    });
+    const ratio = qs.length ? Math.round((m / qs.length) * 100) : 0;
+    return { ...t, count: qs.length, mastered: m, weak: w, ratio };
+  }).sort((a, b) => a.ratio - b.ratio);
+
+  const diagEl = document.getElementById("topicDiagnostics");
+  diagEl.innerHTML = topics.map(t => {
+    let badge = '<span class="badge b-danger">🔴 خطر — ابدأ به</span>';
+    let barColor = "var(--danger)";
+    if (t.ratio >= 80) {
+      badge = '<span class="badge b-success">🟢 مضمون</span>';
+      barColor = "var(--success)";
+    } else if (t.ratio >= 50) {
+      badge = '<span class="badge b-warn">🟡 يحتاج مراجعة</span>';
+      barColor = "var(--warn)";
+    }
+    return `
+      <div class="topic-row">
+        <div class="topic-row-head">
+          <span class="topic-name">${escapeHtml(t.title)}</span>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            ${badge}
+            <button class="btn btn-sm" onclick="jumpToTopic('${t.id}')">تدرّب عليه ←</button>
+          </div>
+        </div>
+        <div class="progress-wrap"><div class="progress-fill" style="width:${t.ratio}%;background:${barColor}"></div></div>
+        <div style="font-size:0.82rem;color:var(--text-muted);display:flex;justify-content:space-between;">
+          <span>متقن: ${t.mastered} / ${t.count} (${t.ratio}%)</span>
+          <span>أخطاء أو شك: ${t.weak}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // Tier diagnostics
+  const tierEl = document.getElementById("tierDiagnostics");
+  tierEl.innerHTML = [1, 2, 3, 4].map(tier => {
+    const qs = APP_DATA.questions.filter(q => q.tier === tier);
+    const m = qs.filter(q => {
+      const r = state.records[q.id];
+      return r && r.status === "mastered" && !r.guessed;
+    }).length;
+    const p = qs.length ? Math.round((m / qs.length) * 100) : 0;
+    const info = TIER_LABELS[tier];
+    return `
+      <div class="kpi-card">
+        <span class="badge ${info.cls}">${info.label}</span>
+        <div class="kpi-val" style="font-size:1.35rem;margin-top:8px;">${m} / ${qs.length}</div>
+        <div class="progress-wrap"><div class="progress-fill" style="width:${p}%"></div></div>
+        <div class="kpi-sub">نسبة التغطية: ${p}%</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function jumpToTopic(topicId) {
+  document.getElementById("fTopic").value = topicId;
+  document.getElementById("fTier").value = "all";
+  document.getElementById("fType").value = "all";
+  document.getElementById("fFocus").value = "all";
+  applyFilters();
+  switchTab("practice");
+}
+
+function startRescuePlan() {
+  // Prioritize mistakes + guessed + unseen in weakest topics
+  const weakList = APP_DATA.questions.filter(q => {
+    const r = state.records[q.id];
+    return !r || r.status !== "mastered" || r.guessed;
+  });
+  weakList.sort((a, b) => {
+    const ra = state.records[a.id];
+    const rb = state.records[b.id];
+    const score = r => !r ? 2 : (r.status === "wrong" ? 0 : (r.status === "review" || r.guessed ? 1 : 3));
+    if (score(ra) !== score(rb)) return score(ra) - score(rb);
+    return (a.tier || 4) - (b.tier || 4);
+  });
+  activeQueue = weakList.map(q => ({ q, isRequeue: false }));
+  currentIdx = 0;
+  switchTab("practice");
+  renderQuestion();
+}
+
+function applyFilters() {
+  const topic = document.getElementById("fTopic").value;
+  const tier = document.getElementById("fTier").value;
+  const type = document.getElementById("fType").value;
+  const focus = document.getElementById("fFocus").value;
+
+  const filtered = APP_DATA.questions.filter(q => {
+    if (topic !== "all" && q.topic_id !== topic) return false;
+    if (tier === "core" && !(q.tier === 1 || q.tier === 2)) return false;
+    else if (tier === "outer" && !(q.tier === 3 || q.tier === 4)) return false;
+    else if (["1","2","3","4"].includes(tier) && q.tier !== Number(tier)) return false;
+    if (type !== "all" && q.type !== type) return false;
+
+    const r = state.records[q.id];
+    if (focus === "unseen" && r && r.attempts > 0) return false;
+    if (focus === "mistakes" && !(r && (r.status === "wrong" || r.status === "review"))) return false;
+    if (focus === "guessed" && !(r && r.guessed)) return false;
+    return true;
+  });
+
+  activeQueue = filtered.map(q => ({ q, isRequeue: false }));
+  currentIdx = 0;
+  renderQuestion();
+}
+
+function shuffleQueue() {
+  for (let i = activeQueue.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [activeQueue[i], activeQueue[j]] = [activeQueue[j], activeQueue[i]];
+  }
+  currentIdx = 0;
+  renderQuestion();
+}
+
+function scheduleRequeue(q) {
+  if (!state.requeue) return;
+  const insertAt = Math.min(currentIdx + 4, activeQueue.length);
+  // Avoid duplicating right next to itself
+  const alreadyUpcoming = activeQueue.slice(currentIdx + 1, insertAt + 2).some(item => item.q.id === q.id);
+  if (!alreadyUpcoming) {
+    activeQueue.splice(insertAt, 0, { q, isRequeue: true });
+  }
+}
+
+function renderQuestion() {
+  const area = document.getElementById("questionArea");
+  const counter = document.getElementById("queueCounter");
+
+  if (!activeQueue.length) {
+    counter.textContent = "0 / 0";
+    area.innerHTML = `<div class="card empty-state">🎉 مفيش أسئلة مطابقة للفلتر ده حالياً! غيّر الفلتر أو اضغط "كل الأسئلة".</div>`;
+    return;
+  }
+  if (currentIdx >= activeQueue.length) {
+    currentIdx = activeQueue.length - 1;
+  }
+
+  counter.textContent = `${currentIdx + 1} / ${activeQueue.length}`;
+  const item = activeQueue[currentIdx];
+  const q = item.q;
+  const rec = state.records[q.id] || { status: "unseen", streak: 0, guessed: false, attempts: 0 };
+  const tierInfo = TIER_LABELS[q.tier] || TIER_LABELS[1];
+
+  currentSelected = [];
+  currentAnswered = false;
+  essayRevealed = false;
+
+  const typeName = {
+    essay: "✍️ مقالي" + (q.sub_type ? " — " + q.sub_type : ""),
+    mcq: "🔘 اختيار من متعدد",
+    two_correct: "☑️ اختر إجابتين صحيحتين",
+    tf: "⚖️ صح أم خطأ"
+  }[q.type] || q.type;
+
+  let bodyHtml = "";
+  if (q.type === "essay") {
+    bodyHtml = `
+      <textarea class="scratchpad" id="essayScratch" placeholder="اكتب العناصر الرئيسية أو الكلمات المفتاحية اللي في بالك هنا الأول (استدعاء نشط) قبل ما تكشف الإجابة..."></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="revealEssayBtn" onclick="revealEssay(true)">👁️ اكشف الإجابة (وضع الكلمات المخفية للتسميع)</button>
+        <button class="btn" id="revealFullBtn" onclick="revealEssay(false)">📖 اكشف الإجابة كاملة فوراً</button>
+      </div>
+      <div id="essayResultArea"></div>
+    `;
+  } else if (q.type === "mcq" || q.type === "tf") {
+    const opts = q.type === "tf" ? ["صح", "خطأ"] : q.options;
+    bodyHtml = `
+      <div class="options-list" id="optionsList">
+        ${opts.map((opt, idx) => `
+          <button class="opt-btn" id="opt-${idx}" onclick="answerSingle(${idx})">
+            <span class="opt-letter">${q.type === "tf" ? (idx === 0 ? "✓" : "✕") : (LETTERS[idx] || idx + 1)}</span>
+            <span>${escapeHtml(opt)}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div id="feedbackArea"></div>
+    `;
+  } else if (q.type === "two_correct") {
+    bodyHtml = `
+      <p style="font-size:0.86rem;color:var(--primary);font-weight:700;margin-bottom:10px;">اختر إجابتين صحيحتين ثم اضغط "تحقق الآن":</p>
+      <div class="options-list" id="optionsList">
+        ${q.options.map((opt, idx) => `
+          <button class="opt-btn" id="opt-${idx}" onclick="toggleMulti(${idx})">
+            <span class="opt-letter">${LETTERS[idx] || idx + 1}</span>
+            <span>${escapeHtml(opt)}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn btn-primary" id="checkMultiBtn" onclick="checkMulti()" disabled>✅ تحقق الآن</button>
+      </div>
+      <div id="feedbackArea"></div>
+    `;
+  }
+
+  area.innerHTML = `
+    <div class="card">
+      <div class="q-meta">
+        <span class="badge b-primary">${escapeHtml(q.topic_title_ar)}</span>
+        <span class="badge ${tierInfo.cls}">${tierInfo.label}</span>
+        <span class="badge" style="background:var(--surface-2);border:1px solid var(--border);">${escapeHtml(typeName)}</span>
+        ${item.isRequeue ? '<span class="badge b-danger">🔁 إعادة تثبيت — وقعت فيها من شوية</span>' : ''}
+        ${rec.guessed ? '<span class="badge b-warn">🎲 مُعلّم كمُخمّن</span>' : ''}
+      </div>
+
+      <div class="q-text">${escapeHtml(q.question)}</div>
+      ${bodyHtml}
+
+      <div class="q-footer">
+        <button class="btn" onclick="prevQuestion()" ${currentIdx === 0 ? "disabled" : ""}>→ السابق</button>
+        <div style="font-size:0.82rem;color:var(--text-muted);font-weight:700;">
+          ${rec.attempts > 0 ? "عدد المحاولات: " + rec.attempts : "سؤال جديد"}
+        </div>
+        <button class="btn btn-primary" onclick="nextQuestion()">${currentIdx === activeQueue.length - 1 ? "إنهاء وعرض التشخيص 📊" : "التالي ←"}</button>
+      </div>
+    </div>
+  `;
+}
+
+function answerSingle(chosenIdx) {
+  if (currentAnswered) return;
+  currentAnswered = true;
+
+  const q = activeQueue[currentIdx].q;
+  const correctIdx = q.type === "tf" ? (q.answer === true || q.answer === 0 ? 0 : 1) : q.answer;
+  const isRight = chosenIdx === correctIdx;
+
+  document.querySelectorAll("#optionsList .opt-btn").forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === correctIdx) btn.classList.add("correct");
+    else if (idx === chosenIdx && !isRight) btn.classList.add("wrong");
+  });
+
+  recordOutcome(q, isRight ? "mastered" : "wrong", false);
+  renderInstantFeedback(q, isRight);
+}
+
+function toggleMulti(idx) {
+  if (currentAnswered) return;
+  const pos = currentSelected.indexOf(idx);
+  const btn = document.getElementById("opt-" + idx);
+  if (pos >= 0) {
+    currentSelected.splice(pos, 1);
+    btn.classList.remove("selected");
+  } else {
+    if (currentSelected.length >= 2) return;
+    currentSelected.push(idx);
+    btn.classList.add("selected");
+  }
+  document.getElementById("checkMultiBtn").disabled = currentSelected.length !== 2;
+}
+
+function checkMulti() {
+  if (currentAnswered || currentSelected.length !== 2) return;
+  currentAnswered = true;
+  document.getElementById("checkMultiBtn").disabled = true;
+
+  const q = activeQueue[currentIdx].q;
+  const correctArr = Array.isArray(q.answer) ? q.answer : [];
+  const isRight = correctArr.length === currentSelected.length && correctArr.every(x => currentSelected.includes(x));
+
+  document.querySelectorAll("#optionsList .opt-btn").forEach((btn, idx) => {
+    btn.disabled = true;
+    btn.classList.remove("selected");
+    if (correctArr.includes(idx)) btn.classList.add("correct");
+    else if (currentSelected.includes(idx)) btn.classList.add("wrong");
+  });
+
+  recordOutcome(q, isRight ? "mastered" : "wrong", false);
+  renderInstantFeedback(q, isRight);
+}
+
+function renderInstantFeedback(q, isRight) {
+  const fb = document.getElementById("feedbackArea");
+  const rec = state.records[q.id];
+  fb.innerHTML = `
+    <div class="feedback-box ${isRight ? "ok" : "bad"}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="font-size:1rem;color:${isRight ? "var(--success)" : "var(--danger)"}">
+          ${isRight ? "✅ إجابة صحيحة! ثبّت السبب بسرعة:" : "❌ وقعت في الفخ! احفظ التصحيح فوراً (هيتعاد عليك بعد 4 أسئلة):"}
+        </strong>
+        ${isRight ? `<button class="btn btn-sm btn-warn" id="guessBtn" onclick="toggleGuessed('${q.id}')">${rec.guessed ? "✅ متسجل للمراجعة" : "🎲 خمنتها / مش متأكد"}</button>` : ""}
+      </div>
+      <div class="fb-block"><strong>🔬 الشرح العلمي الدقيق:</strong><br>${escapeHtml(q.explanation || "")}</div>
+      ${q.trap_note ? `<div class="fb-block fb-trap"><strong>⚠️ فخ الدكتور:</strong> ${escapeHtml(q.trap_note)}</div>` : ""}
+      ${q.memory_hook ? `<div class="fb-block fb-hook"><strong>🧠 كبسولة الحفظ:</strong> ${escapeHtml(q.memory_hook)}</div>` : ""}
+    </div>
+  `;
+}
+
+function toggleGuessed(qid) {
+  if (!state.records[qid]) return;
+  state.records[qid].guessed = !state.records[qid].guessed;
+  saveState();
+  const btn = document.getElementById("guessBtn");
+  if (btn) {
+    btn.textContent = state.records[qid].guessed ? "✅ متسجل في خطة الإنقاذ" : "🎲 خمنتها / مش متأكد";
+  }
+}
+
+function revealEssay(useCloze) {
+  essayRevealed = true;
+  clozeMode = useCloze;
+  const q = activeQueue[currentIdx].q;
+  const box = document.getElementById("essayResultArea");
+
+  const formattedAnswer = formatClozeText(q.model_answer || q.explanation || "", useCloze);
+  const rubric = Array.isArray(q.rubric_points) ? q.rubric_points : [];
+
+  box.innerHTML = `
+    <div class="essay-answer-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+        <strong>📝 الإجابة النموذجية ${useCloze ? "(اضغط على أي مربع أزرق لكشف الكلمة المفتاحية)" : ""}:</strong>
+        ${useCloze ? '<button class="btn btn-sm" onclick="revealAllCloze()">اكشف كل الكلمات</button>' : ""}
+      </div>
+      <div style="white-space:pre-line;">${formattedAnswer}</div>
+    </div>
+
+    ${rubric.length ? `
+      <div class="rubric-box">
+        <strong>🎯 توزيعة درجات الدكتور (علّم على النقاط اللي افتكرتها فعلاً):</strong>
+        ${rubric.map((pt, i) => `
+          <label class="rubric-item">
+            <input type="checkbox" id="rub-${i}" />
+            <span>${escapeHtml(pt)}</span>
+          </label>
+        `).join("")}
+      </div>
+    ` : ""}
+
+    ${q.trap_note ? `<div class="fb-block fb-trap" style="margin-top:10px;"><strong>⚠️ فخ بينقّص درجات في المقالي:</strong> ${escapeHtml(q.trap_note)}</div>` : ""}
+    ${q.memory_hook ? `<div class="fb-block fb-hook" style="margin-top:10px;"><strong>🧠 كبسولة الحفظ (مفتاح التسميع):</strong> ${escapeHtml(q.memory_hook)}</div>` : ""}
+
+    <div style="margin-top:14px;">
+      <strong style="font-size:0.9rem;">قيّم نفسك بصراحة عشان خطة الإنقاذ وطابور الإعادة:</strong>
+      <div class="self-grade-row">
+        <button class="btn btn-success" onclick="gradeEssay('mastered')">✅ جبتها كاملة (مضمون)</button>
+        <button class="btn btn-warn" onclick="gradeEssay('review')">⚠️ نص نص / نسيت نقاط</button>
+        <button class="btn btn-danger" onclick="gradeEssay('wrong')">❌ نسيتها / وقعت فيها</button>
+      </div>
+      <div id="essayGradeMsg" style="margin-top:8px;font-weight:800;font-size:0.88rem;"></div>
+    </div>
+  `;
+}
+
+function formatClozeText(raw, hideKeywords) {
+  const escaped = escapeHtml(raw);
+  return escaped.replace(/\[\[(.*?)\]\]/g, (_, word) => {
+    if (!hideKeywords) {
+      return `<span class="cloze-pill revealed">${word}</span>`;
+    }
+    return `<span class="cloze-pill" data-word="${word}" onclick="this.classList.toggle('revealed');this.textContent=this.classList.contains('revealed')?this.dataset.word:'اضغط للكشف';">اضغط للكشف</span>`;
+  });
+}
+
+function revealAllCloze() {
+  document.querySelectorAll(".cloze-pill").forEach(el => {
+    el.classList.add("revealed");
+    if (el.dataset.word) el.textContent = el.dataset.word;
+  });
+}
+
+function gradeEssay(status) {
+  const q = activeQueue[currentIdx].q;
+  recordOutcome(q, status, status === "review");
+  const msg = document.getElementById("essayGradeMsg");
+  if (status === "mastered") {
+    msg.style.color = "var(--success)";
+    msg.textContent = "✅ عاش! اتسجلت كمضمونة.";
+  } else if (status === "review") {
+    msg.style.color = "var(--warn)";
+    msg.textContent = "⚠️ اتسجلت في خطة الإنقاذ وهتتعاد عليك بعد 4 أسئلة عشان تقفل النقاط الناقصة.";
+  } else {
+    msg.style.color = "var(--danger)";
+    msg.textContent = "🔴 دخلت بنك الأخطاء وهتتعاد عليك بعد 4 أسئلة لتثبيتها فوراً.";
+  }
+}
+
+function recordOutcome(q, status, isGuessed) {
+  const prev = state.records[q.id] || { status: "unseen", streak: 0, guessed: false, attempts: 0 };
+  prev.attempts += 1;
+  if (status === "mastered") {
+    prev.streak += 1;
+    // If it was previously wrong, require 2 consecutive correct answers to fully clear, or mark mastered on 2nd
+    if (prev.status === "wrong" && prev.streak < 2) {
+      prev.status = "review";
+      scheduleRequeue(q);
+    } else {
+      prev.status = "mastered";
+      prev.guessed = false;
+    }
+  } else {
+    prev.streak = 0;
+    prev.status = status; // 'wrong' or 'review'
+    prev.guessed = Boolean(isGuessed);
+    scheduleRequeue(q);
+  }
+  state.records[q.id] = prev;
+  saveState();
+  document.getElementById("queueCounter").textContent = `${currentIdx + 1} / ${activeQueue.length}`;
+}
+
+function nextQuestion() {
+  if (currentIdx < activeQueue.length - 1) {
+    currentIdx++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    switchTab("dashboard");
+  }
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) {
+    currentIdx--;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+function renderCheatSheets() {
+  const term = (document.getElementById("cheatSearch")?.value || "").trim().toLowerCase();
+  const pairs = APP_DATA.confusable_pairs || [];
+  const cards = APP_DATA.cheat_cards || [];
+
+  const filteredPairs = pairs.filter(p =>
+    !term || JSON.stringify(p).toLowerCase().includes(term)
+  );
+  const confEl = document.getElementById("confusableContainer");
+  if (!filteredPairs.length) {
+    confEl.innerHTML = '<div class="empty-state">لا توجد مقارنات متشابهات مطابقة.</div>';
+  } else {
+    confEl.innerHTML = filteredPairs.map(p => `
+      <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border);">
+        <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">⚡ ${escapeHtml(p.title)}</div>
+        <div class="pair-grid">
+          <div class="pair-col">
+            <h4>${escapeHtml(p.left_title)}</h4>
+            <ul>${(p.left_points || []).map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+          </div>
+          <div class="pair-col">
+            <h4>${escapeHtml(p.right_title)}</h4>
+            <ul>${(p.right_points || []).map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+          </div>
+        </div>
+        ${p.key_difference ? `<div class="fb-block fb-hook" style="margin-top:8px;"><strong>🔑 الفيصل السريع:</strong> ${escapeHtml(p.key_difference)}</div>` : ""}
+      </div>
+    `).join("");
+  }
+
+  const filteredCards = cards.filter(c =>
+    !term || JSON.stringify(c).toLowerCase().includes(term)
+  );
+  const cardsEl = document.getElementById("quickCardsContainer");
+  if (!filteredCards.length) {
+    cardsEl.innerHTML = '<div class="empty-state">لا توجد كبسولات سريعة مطابقة.</div>';
+  } else {
+    cardsEl.innerHTML = filteredCards.map(c => `
+      <div class="cheat-card">
+        <h4>${escapeHtml(c.title)}</h4>
+        <ul>${(c.points || []).map(pt => `<li>${escapeHtml(pt)}</li>`).join("")}</ul>
+      </div>
+    `).join("");
+  }
+}
+
+function renderLastMinSheet() {
+  const container = document.getElementById("lastMinContainer");
+  const weakQs = APP_DATA.questions.filter(q => {
+    const r = state.records[q.id];
+    return r && (r.status === "wrong" || r.status === "review" || r.guessed);
+  });
+
+  if (!weakQs.length) {
+    container.innerHTML = `<div class="empty-state">✨ لسه مفيش أخطاء مسجلة! ابدأ حل في "التدريب الفوري" وأي سؤال تغلط فيه أو تشك فيه هيتجمع هنا تلقائياً.</div>`;
+    return;
+  }
+
+  container.innerHTML = weakQs.map((q, idx) => {
+    const cleanModel = (q.model_answer || q.explanation || "").replace(/\[\[(.*?)\]\]/g, "$1");
+    const rubricHtml = (q.rubric_points || []).length
+      ? `<div style="margin-top:6px;"><strong>🎯 نقاط الدرجات:</strong><ul style="padding-right:18px;margin-top:4px;">${q.rubric_points.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul></div>`
+      : "";
+    return `
+      <div class="rescue-item">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <span class="badge b-primary">${escapeHtml(q.topic_title_ar)}</span>
+          <span class="badge b-danger">مراجعة حاسمة #${idx + 1}</span>
+        </div>
+        <div style="font-weight:800;margin-bottom:6px;">س: ${escapeHtml(q.question)}</div>
+        <div style="font-size:0.92rem;white-space:pre-line;"><strong>ج:</strong> ${escapeHtml(cleanModel)}</div>
+        ${rubricHtml}
+        ${q.memory_hook ? `<div class="fb-block fb-hook" style="margin-top:8px;"><strong>🧠 كبسولة الحفظ:</strong> ${escapeHtml(q.memory_hook)}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+init();
+</script>
+</body>
+</html>
