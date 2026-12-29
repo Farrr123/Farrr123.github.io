@@ -126,6 +126,14 @@
       '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
     "layout-grid":
       '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+    calendar:
+      '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+    mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+    cpu: '<rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>',
+    "shield-check":
+      '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+    "file-spreadsheet":
+      '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/>',
   };
 
   function refreshIcons(root = document) {
@@ -292,27 +300,25 @@
     syncThemeButton();
   }
 
-  function renderHero(content, academicStatus) {
-    const { hero, academicStages } = content;
-    const cvUrl = DATA.shared.cvUrl;
-    const stageCopy = academicStages && academicStages[academicStatus.stage];
-    const subtitle = (stageCopy && stageCopy.heroSubtitle) || hero.subtitle;
+  function renderHero(content) {
+    const { hero } = content;
 
     els.heroRoot.innerHTML = `
       <div class="availability-pill">
         <span class="status-dot" aria-hidden="true"></span>
         <span>${escapeHtml(hero.status)}</span>
       </div>
-      <h1 class="hero-headline" id="hero-headline">${escapeHtml(hero.headline)}</h1>
-      <p class="hero-subtitle">${escapeHtml(subtitle)}</p>
+      <h1 class="hero-name" id="hero-headline">${escapeHtml(hero.name)}</h1>
+      <p class="hero-role">${escapeHtml(hero.role)}</p>
+      <p class="hero-subtitle">${escapeHtml(hero.subtitle)}</p>
       <div class="hero-actions">
-        <a href="#work" class="btn btn-primary">
+        <a href="#contact" class="btn btn-primary">
+          <i data-lucide="calendar" class="icon-sm" aria-hidden="true"></i>
           <span>${escapeHtml(hero.primaryCta)}</span>
-          <i data-lucide="arrow-down-right" class="icon-sm flip-rtl" aria-hidden="true"></i>
         </a>
-        <a href="${escapeHtml(cvUrl)}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-          <i data-lucide="file-text" class="icon-sm" aria-hidden="true"></i>
+        <a href="#work" class="btn btn-secondary">
           <span>${escapeHtml(hero.secondaryCta)}</span>
+          <i data-lucide="arrow-down-right" class="icon-sm flip-rtl" aria-hidden="true"></i>
         </a>
       </div>
     `;
@@ -349,6 +355,50 @@
             <div class="media-fallback-title">${escapeHtml(project.title)}</div>
             <div class="media-fallback-sub">${escapeHtml(project.version || fallbackNote)}</div>
           </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function buildPipelineMarkup(pipeline, isModal) {
+    const wrapperClass = isModal
+      ? "modal-preview modal-preview--pipeline"
+      : "card-media card-media--pipeline";
+
+    return `
+      <div class="${wrapperClass}" aria-hidden="true">
+        <div class="arch-pipeline">
+          <div class="arch-pipeline-header">
+            <span class="arch-pipeline-label">${escapeHtml(pipeline.headerLabel)}</span>
+            <span class="arch-pipeline-status">
+              <span class="status-dot status-dot--sm"></span>
+              <span>${escapeHtml(pipeline.statusBadge)}</span>
+            </span>
+          </div>
+          <ol class="arch-pipeline-nodes">
+            ${pipeline.steps
+              .map(
+                (node, idx) => `
+              <li class="arch-node">
+                <div class="arch-node-badge">
+                  <i data-lucide="${escapeHtml(node.icon)}" class="icon-sm"></i>
+                </div>
+                <div class="arch-node-content">
+                  <div class="arch-node-top">
+                    <span class="arch-node-step">${escapeHtml(node.step)}</span>
+                    <span class="arch-node-title">${escapeHtml(node.title)}</span>
+                  </div>
+                  <span class="arch-node-meta">${escapeHtml(node.meta)}</span>
+                </div>
+                ${
+                  idx < pipeline.steps.length - 1
+                    ? '<span class="arch-node-connector" aria-hidden="true"></span>'
+                    : ""
+                }
+              </li>`
+              )
+              .join("")}
+          </ol>
         </div>
       </div>
     `;
@@ -435,7 +485,9 @@
           </div>
         `;
 
-        const mediaHtml = project.image
+        const mediaHtml = project.pipeline
+          ? buildPipelineMarkup(project.pipeline, false)
+          : project.image
           ? buildMediaMarkup(project, content.modalLabels.fallbackNote, false)
           : Array.isArray(project.utilities)
           ? buildUtilitiesMarkup(project.utilities)
@@ -537,7 +589,7 @@
 
   function renderContactAndFooter(content) {
     const { contact, footer } = content;
-    const { email, links } = DATA.shared;
+    const { email, mailto, cvUrl, links } = DATA.shared;
     const copyrightYear = Math.max(2026, new Date().getFullYear());
     const copyrightText = footer.copyright.replace("{year}", String(copyrightYear));
 
@@ -548,10 +600,16 @@
       <p class="contact-desc">${escapeHtml(contact.description)}</p>
       <div class="contact-email-display">${escapeHtml(email)}</div>
       <div class="contact-actions">
-        <button type="button" class="btn btn-primary" id="copy-email-btn">
+        <a href="${escapeHtml(mailto)}" class="btn btn-primary">
+          <i data-lucide="mail" class="icon-sm" aria-hidden="true"></i>
+          <span>${escapeHtml(contact.sendEmailBtn)}</span>
+        </a>
+        <button type="button" class="btn btn-secondary" id="copy-email-btn">
           <i data-lucide="copy" class="icon-sm" aria-hidden="true"></i>
           <span>${escapeHtml(contact.copyBtn)}</span>
         </button>
+      </div>
+      <div class="contact-links">
         <a
           href="${escapeHtml(links.github)}"
           class="social-link"
@@ -572,6 +630,20 @@
           <i data-lucide="linkedin" class="icon-sm" aria-hidden="true"></i>
           <span>${escapeHtml(contact.linkedinLabel)}</span>
         </a>
+        ${
+          cvUrl
+            ? `<a
+                href="${escapeHtml(cvUrl)}"
+                class="social-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="${escapeHtml(contact.cvLabel)}"
+              >
+                <i data-lucide="file-text" class="icon-sm" aria-hidden="true"></i>
+                <span>${escapeHtml(contact.cvLabel)}</span>
+              </a>`
+            : ""
+        }
       </div>
     `;
 
@@ -586,7 +658,7 @@
     const academicStatus = getAcademicStatus();
 
     renderHeader(content);
-    renderHero(content, academicStatus);
+    renderHero(content);
     renderProjects(content);
     renderCapabilities(content, academicStatus);
     renderRoadmap(content, academicStatus);
@@ -652,11 +724,32 @@
       }
     `;
 
-    const previewSection = project.image
+    const previewSection = project.pipeline
+      ? buildPipelineMarkup(project.pipeline, true)
+      : project.image
       ? buildMediaMarkup(project, labels.fallbackNote, true)
       : Array.isArray(project.utilities)
       ? `<div class="modal-preview">${buildUtilitiesMarkup(project.utilities)}</div>`
       : "";
+
+    const metricsSection =
+      Array.isArray(cs.metrics) && cs.metrics.length
+        ? `
+      <div class="modal-section">
+        <h3 class="modal-section-label">${escapeHtml(labels.metrics)}</h3>
+        <dl class="modal-metrics">
+          ${cs.metrics
+            .map(
+              (m) => `
+            <div class="modal-metric-item">
+              <dt class="modal-metric-label">${escapeHtml(m.label)}</dt>
+              <dd class="modal-metric-value">${escapeHtml(m.value)}</dd>
+            </div>`
+            )
+            .join("")}
+        </dl>
+      </div>`
+        : "";
 
     els.modalBody.innerHTML = `
       <div>
@@ -665,6 +758,7 @@
       </div>
 
       ${previewSection}
+      ${metricsSection}
 
       <div class="modal-section">
         <h3 class="modal-section-label">${escapeHtml(labels.overview)}</h3>

@@ -1,30 +1,33 @@
 # Saad Hany
 
-> Life Sciences undergraduate (Faculty of Agriculture, Aswan University) and Python data tool builder planning to specialize in Biotechnology & Bioinformatics in Year 3. Builds tested, offline-first Python desktop applications and data processing utilities.
+> AI Automation & Data Systems Engineer building private, production-grade Python & local AI workflows that eliminate manual invoice/order entry and turn messy business data into clean, auditable reports — cutting manual work by up to 80% without leaking sensitive data.
 
 ## Overview
 
+- **Role:** AI Automation & Data Systems Engineer
 - **Portfolio:** https://farrr123.github.io/
 - **Location:** Aswan, Egypt
-- **Academic Stage:** Second-year undergraduate, Faculty of Agriculture, Aswan University (enrolled Oct 2025; planning to specialize in Biotechnology & Bioinformatics in Year 3 starting Oct 2027)
-- **Availability:** Open to Python data automation projects, desktop application development, and life sciences research collaborations
+- **Availability:** Available for B2B Automation & Data Projects (15-min workflow demos)
 - **CV:** https://farrr123.github.io/assets/Saad-Hany-CV.pdf
 
-## Shipped Projects
+## Flagship Systems
 
-- [Business Data Analyzer v1.0.0](https://github.com/Farrr123/Business-Data-Analyzer): Offline desktop analytics app built with Python and PySide6. Turns local sales CSVs into revenue, known-cost, and profit-margin metrics (with explicit cost-coverage checks), Pareto ABC rankings, interactive charts, and exportable reports—backed by an automated QA test suite.
-- [CSV Data Cleaner Pro v3.0](https://github.com/Farrr123/CSV-Data-Cleaner-Pro): Non-destructive desktop CSV cleaning tool built with Python and Tkinter (no third-party runtime dependencies). Automates deduplication, whitespace trimming, and email/salary validation while generating clean timestamped CSV outputs alongside `.txt` audit reports.
-- [Downloads Organizer](https://github.com/Farrr123/Downloads-Organizer): Lightweight Python CLI utility that sorts directories by file extension into predefined folders using collision-safe file moves.
-- [Python Engineering Archive (Elzero Track)](https://github.com/Farrr123/Elzero-Python-Assignments): Organized archive of 132 Python lessons and problem-solving assignments checked with Ruff and Pylint (9+/10).
+- [Local AI Automation Suite](https://github.com/Farrr123/local-ai-automation-suite): 100% offline, privacy-first enterprise AI automation suite ($0 cloud API cost) built with Docker Compose, n8n, Ollama (`qwen3.5-local` & `qwen3-embed`), Qdrant (1024-dim Cosine), and deterministic validation guardrails. Bundles two production workflows:
+  1. **Private Company RAG Assistant:** Indexes internal policy documents into Qdrant (`chunkSize: 400`, `chunkOverlap: 80`), applies cosine similarity filtering (`score >= 0.30`) and `temperature: 0.1` strict grounding prompts to prevent hallucinations, achieving `~1.28s` end-to-end latency (`~0.85s` LLM) on a 6 GB VRAM workstation.
+  2. **AI Order Extractor:** Converts messy Arabic WhatsApp/Facebook customer order messages into validated JSON with regex guards and `+20` Egyptian phone normalization, exporting dispatch-ready `clean_orders.xlsx` (up to 80% reduction in manual entry — internal benchmark).
+- [Business Data Analyzer v1.0.0](https://github.com/Farrr123/Business-Data-Analyzer): Offline desktop financial analytics suite built with Python and PySide6 for Linux & Windows. Turns local sales CSVs into revenue, Known-Cost, and profit-margin KPIs (with explicit cost-coverage integrity checks), Pareto ABC rankings, interactive charts, and exportable reports — backed by a **152-test automated QA suite**.
+- [CSV Data Cleaner Pro v3.0](https://github.com/Farrr123/CSV-Data-Cleaner-Pro): Auditable, zero-dependency, non-destructive CSV hygiene engine built with Python Standard Library and Tkinter. Automates deduplication, whitespace trimming, and email/salary validation while preserving the original CSV untouched and generating timestamped clean CSVs plus deterministic `.txt` audit trails.
 
-## Planned Direction (2027 Roadmap)
+## Core Capabilities
 
-- Biological data processing workflows and local-AI-assisted text preparation tools for offline research and laboratory record organization.
+- **AI Automation & Data Systems:** Python, Local LLMs (Ollama), n8n Automation, Qdrant (RAG), Docker, PySide6, NumPy, SQL / SQLite, Automated QA Testing, Linux & Windows.
+- **Domain Edge — Life Sciences & Lab Ops:** Agricultural Sciences undergraduate at Aswan University (planning Year 3 Biotechnology & Bioinformatics specialization), paired with hands-on clinical lab training in venipuncture, routine urinalysis, stool analysis, and ongoing training on semi-automated and automated clinical chemistry analyzers — bringing real wet-lab context to healthcare and agri-biotech data workflows.
 
-## Capabilities
+## Roadmap
 
-- **Data & Python Engineering:** Python, NumPy, PySide6, Tkinter, SQLite, CSV / Excel Automation, QA Testing, Git / GitHub, Linux, Ruff & Pylint.
-- **Life Sciences & Clinical Lab Training:** Undergraduate coursework in biochemistry, molecular biology, and lab analysis; hands-on clinical lab training in venipuncture (blood sample collection), routine urinalysis, and stool analysis workflows, with ongoing advanced training on semi-automated and automated clinical chemistry analyzers.
+- **Now:** B2B Workflow Automation & Private AI Systems (document/order extraction, offline data integrity tools, Windows/Linux deployment).
+- **2027:** Production Data Engineering & AI Evaluation (FastAPI, PostgreSQL, automated field-level accuracy benchmarking).
+- **2027–2028:** Biotechnology, Bioinformatics & Lab Systems (Year 3–4 specialization, reproducible biological and clinical lab data pipelines).
 
 ## Contact
 
